@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yu Xiao</title>
-<meta name="description" content="Yu Xiao: robot learning researcher working on tactile simulation and contact-rich manipulation.">
+<meta name="description" content="Yu Xiao: robot learning researcher working on scalable physical simulation, tactile perception, and contact-rich manipulation.">
 <meta name="author" content="Yu Xiao">
 <link rel="canonical" href="https://tianmanyue.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Yu Xiao">
-<meta property="og:description" content="Robot learning researcher working on tactile simulation and contact-rich manipulation.">
+<meta property="og:description" content="Generating physical experience at scale for robot learning.">
 <meta property="og:url" content="https://tianmanyue.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e5a61'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fafaf7'%3EYX%3C/text%3E%3C/svg%3E">
 <script>
@@ -131,7 +131,7 @@
     letter-spacing: 0.1em; text-transform: uppercase;
   }
   .subhead:first-child { margin-top: 0.1rem; }
-  .subhead + .entry { margin-top: 0; padding-top: 0.75rem; border-top: 0; }
+  .subhead + .entry, .subhead + .card { margin-top: 0; padding-top: 0.75rem; border-top: 0; }
 
   .themes { margin: 0.9rem 0 0; padding: 0; list-style: none; }
   .themes li { padding-left: 1.05rem; position: relative; }
@@ -164,6 +164,15 @@
   .card-body.has-media { grid-template-columns: 220px minmax(0, 1fr); margin-top: 0.8rem; }
   .card-body.has-media .desc { margin-top: 0; }
   .card-body img, .card-body video { width: 100%; height: auto; display: block; border-radius: 4px; }
+  .card h3 a { color: inherit; }
+  .card h3 a:hover { color: var(--accent); }
+  .fine { margin-top: 0.3rem; color: var(--faint); font-size: 0.84rem; }
+  .pub { padding: 0.95rem 0 1rem; border-top: 1px solid var(--line); }
+  .subhead + .pub { border-top: 0; padding-top: 0.75rem; }
+  .pub h3 { margin: 0; font-size: 1rem; font-weight: 650; line-height: 1.4; }
+  .pub .byline { font-size: 0.9rem; }
+  .pub .desc { margin-top: 0.35rem; font-size: 0.95rem; }
+  .pub .status { margin-top: 0.3rem; color: var(--faint); font-size: 0.84rem; }
   .note { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.93rem; }
 
   /* Experience and education */
@@ -225,7 +234,7 @@
 
   <section class="hero" id="top" aria-labelledby="name">
     <h1 id="name">Yu Xiao</h1>
-    <p class="tagline">Robot learning · Tactile simulation · Contact-rich manipulation</p>
+    <p class="tagline">Generating physical experience at scale for robot learning</p>
 
     <!-- To add a portrait: save it as assets/img/portrait.jpg, add the class "has-photo" to the
          div below, and uncomment the <img> line. -->
@@ -234,20 +243,22 @@
       <div>
         <div class="bio">
           <p>
-            I am a robot learning researcher working on touch for contact-rich manipulation:
-            how to simulate tactile sensing at scale, and how to use it in policies that also see and act.
+            I am a robot learning researcher. I received my M.S. in Statistics and Data Science from
+            <a href="https://www.northwestern.edu/">Northwestern University</a>, advised by
+            Prof. <a href="https://magics.cs.northwestern.edu/">Han Liu</a>, and from June to November 2026
+            I was a research visitor with the
+            <a href="https://msc.berkeley.edu/">MSC Lab</a> at UC Berkeley, working with
+            Prof. <a href="https://msc.berkeley.edu/people/tomizuka.html">Masayoshi Tomizuka</a>,
+            Dr. Wei Zhan, and Dr. <a href="https://warshallrho.github.io/">Ruihai Wu</a>.
           </p>
           <p>
-            I received my M.S. in Statistics and Data Science from
-            <a href="https://www.northwestern.edu/">Northwestern University</a>, advised by
-            Prof. <a href="https://magics.cs.northwestern.edu/">Han Liu</a>, and my B.S. in Statistics from
-            Sun Yat-sen University. From June to November 2026 I was a research visitor at the
-            <a href="https://msc.berkeley.edu/">Mechanical Systems Control Laboratory</a> at UC Berkeley,
-            mentored by Dr. <a href="https://warshallrho.github.io/">Ruihai Wu</a> and working with
-            Prof. <a href="https://msc.berkeley.edu/people/tomizuka.html">Masayoshi Tomizuka</a>.
+            My research is about generating physical experience at scale for robot learning. I build
+            simulation and data-generation systems for contact-rich manipulation, with a focus on tactile
+            perception and world-action models, and I deploy the resulting policies on real robots.
           </p>
         </div>
-        <p class="callout"><strong>I am seeking Ph.D. positions in robotics starting Fall 2027.</strong></p>
+        <p class="callout"><strong>I am seeking Fall 2027 Ph.D. opportunities in robotics.</strong>
+          I welcome conversations about research and collaborations.</p>
         <div class="links">
           <a href="https://scholar.google.com/citations?user=nyK2aymIOWgC&amp;hl=en">Google Scholar</a>
           <a href="https://github.com/Tianmanyue">GitHub</a>
@@ -260,18 +271,9 @@
     <div class="label"><h2 id="interests-title">Interests</h2></div>
     <div class="content">
       <p>
-        Robot learning, robotic manipulation, physics-based simulation, multimodal learning, and
-        sim-to-real transfer. Most of my recent work is about touch, along three lines:
+        Scalable physical simulation and data generation, contact-rich manipulation, tactile perception,
+        world-action models, reinforcement learning, and sim-to-real transfer.
       </p>
-      <ul class="themes">
-        <li><strong>Tactile simulation that scales.</strong> Tactile sensing that stays physically calibrated
-          and is still cheap enough to generate data in parallel, from fingertip sensors to whole-hand and
-          whole-body contact.</li>
-        <li><strong>Touch in world action models.</strong> Policies that predict visual futures, tactile
-          signals, and robot actions together, with physical quantities as supervision.</li>
-        <li><strong>From simulation to real hardware.</strong> A shared interface between simulated and real
-          sensors, and benchmarks grounded in real protocols and real robots.</li>
-      </ul>
     </div>
   </section>
 
@@ -279,7 +281,9 @@
     <div class="label"><h2 id="news-title">News</h2></div>
     <div class="content">
       <ul class="news">
-        <li><time>2026</time><span><em>Doob-Based Generative Policy Optimization</em> was accepted to NeurIPS 2026.</span></li>
+        <li><time>Oct 2026</time><span><em>A Survey of the OpenClaw Ecosystem</em> was accepted to TMLR.</span></li>
+        <li><time>Sep 2026</time><span><em>Doob-Based Generative Policy Optimization</em> was accepted to NeurIPS 2026 as a poster.</span></li>
+        <li><time>Jun 2026</time><span>The <em>MagicSim</em> technical report is on <a href="https://arxiv.org/abs/2606.17511">arXiv</a>.</span></li>
         <li><time>Jun 2026</time><span>Joined the MSC Lab at UC Berkeley as a research visitor.</span></li>
         <li><time>Sep 2025</time><span>Passed the Ph.D.-level qualifying exam at Northwestern University.</span></li>
       </ul>
@@ -295,53 +299,37 @@
 
       <article class="card">
         <div class="card-top">
-          <span class="area">Tactile simulation · World action models</span>
-          <span class="chip">In preparation</span>
+          <span class="area">Tactile simulation · World-action models</span>
+          <span class="chip">Under review</span>
         </div>
         <h3>UniTacLab: A Unified Benchmark and World-Action Model for Contact-Rich Manipulation</h3>
-        <p class="byline"><strong>Yu Xiao</strong> · first author</p>
+        <p class="byline"><strong>Yu Xiao</strong> · co-first author (equal contribution)</p>
         <p class="desc">
-          UniTacLab unifies tactile simulation and world action modeling. Its tactile engine separates sensing
-          geometry, contact queries, and signal generation, so that taxel arrays and vision-based tactile sensors
-          share one pipeline, from fingertips to whole-hand and whole-body contact, on rigid and deformable
-          objects. Reusable atomic skills then generate multimodal demonstrations in parallel, and a tactile-aware
-          world action model combines physics-supervised tactile representations with
-          forward-kinematics-guided cross-view attention to jointly predict visual futures, tactile latents,
-          and robot actions.
+          UniTacLab unifies configurable whole-body tactile simulation across sensing modalities and backends for over 100 rigid and deformable manipulation tasks, with a tactile-aware world-action model that uses physics-supervised tactile representations and kinematics-guided visual–tactile fusion.
         </p>
       </article>
 
       <article class="card">
         <div class="card-top">
-          <span class="area">Visuotactile sensing · Real-to-sim-to-real</span>
+          <span class="area">Visuotactile sensing · Sim-to-real</span>
           <span class="chip">Under review</span>
         </div>
         <h3>NeuralViTac: Scalable Visuotactile Simulation through Calibrated Physics Distillation</h3>
-        <p class="byline"><strong>Yu Xiao</strong> · first author</p>
+        <p class="byline"><strong>Yu Xiao</strong> · co-first author (equal contribution)</p>
         <p class="desc">
-          NeuralViTac uses a small amount of real sensor data to calibrate a high-fidelity finite-element
-          contact teacher, which produces paired tactile images and dense physical supervision. Two networks
-          are distilled from the teacher: one synthesizes tactile images efficiently inside the simulator, and
-          one estimates contact force fields, three-dimensional deformation, and contact wrenches from tactile
-          images. The estimator gives simulated and real sensors a shared image-to-physics interface, and
-          adapts to a new device through its optics, without real force labels.
+          NeuralViTac distills calibrated contact physics into scalable visuotactile simulation and physical estimation from real tactile images, with device adaptation that does not require real force labels.
         </p>
       </article>
 
       <article class="card">
         <div class="card-top">
           <span class="area">Laboratory automation · Benchmark</span>
-          <span class="chip">In preparation</span>
+          <span class="chip">Under review</span>
         </div>
         <h3>AutoBioLab</h3>
-        <p class="byline"><strong>Yu Xiao</strong> · first author · working title</p>
+        <p class="byline"><strong>Yu Xiao</strong> · co-first author (equal contribution)</p>
         <p class="desc">
-          AutoBioLab is a simulation benchmark for industrial laboratory automation, grounded in real
-          chemistry and biology protocols. It models coordinated
-          instrument–robot workflows in digital twins of industrial laboratories, with multi-physics material
-          interactions, and has two tracks: routine operation and error recovery. Demonstrations are generated
-          from protocols through reusable atomic skills, under controlled physical disturbances and realistic
-          visual challenges.
+          AutoBioLab introduces a protocol-driven simulation and benchmark for industrial laboratories, integrating routine device–robot workflows with adaptive error recovery by mobile dual-arm robots.
         </p>
       </article>
 
@@ -351,19 +339,43 @@
   <section class="block" id="publications" aria-labelledby="publications-title">
     <div class="label"><h2 id="publications-title">Publications</h2></div>
     <div class="content">
+      <p class="subhead">Accepted</p>
       <article class="card">
         <div class="card-top">
           <span class="area">Reinforcement learning · Generative policies</span>
-          <span class="chip accepted">NeurIPS 2026</span>
+          <span class="chip accepted">NeurIPS 2026 · Poster</span>
         </div>
         <h3>Doob-Based Generative Policy Optimization</h3>
         <p class="byline">Maojiang Su, Qijie Zhu, <strong>Yu Xiao</strong>, Shuyang Yu, Minshuo Chen, Zhaoran Wang, Han Liu</p>
         <p class="desc">
-          Likelihood-free reinforcement learning for diffusion and flow policies, through Doob-based policy
-          improvement and generative policy optimization.
+          Enables PPO and GRPO for diffusion and flow policies with intractable action likelihoods, by
+          decoupling policy improvement from generative learning via Doob’s h-transform.
         </p>
       </article>
-      <p class="note">Further manuscripts, including collaborative work under review, are listed in my CV.</p>
+      <article class="card">
+        <div class="card-top">
+          <span class="area">Survey</span>
+          <span class="chip accepted">TMLR 2026</span>
+        </div>
+        <h3>A Survey of the OpenClaw Ecosystem: From Platform Extensibility to Constraint Design</h3>
+        <p class="byline">Ziqing Wang, Qijie Zhu, <strong>Yu Xiao</strong>, Marcelina A. Przespolewska, Erik C Nisbet, Han Liu, Kaize Ding</p>
+      </article>
+
+      <p class="subhead">Technical report</p>
+      <article class="card">
+        <div class="card-top">
+          <span class="area">Simulation infrastructure · Data generation</span>
+          <a class="chip" href="https://arxiv.org/abs/2606.17511">arXiv:2606.17511</a>
+        </div>
+        <h3><a href="https://arxiv.org/abs/2606.17511">MagicSim: A Unified Infrastructure for Executable Embodied Interaction</a></h3>
+        <p class="byline">Haoran Lu, Songling Liu, Yue Chen, Guo Ye, Mutian Shen, Shuyang Yu, <strong>Yu Xiao</strong>, Shang Wu, Jiayi Wang, Jianshu Zhang, Jihai Zhao, Xiangtian Gui, Chuye Hong, Yuran Wang, Maojiang Su, Ruihai Wu, Zhaoran Wang, Han Liu</p>
+        <p class="desc">
+          Shared simulation and data-generation infrastructure that combines physics execution, reusable
+          atomic skills, motion planning, and scalable demonstration generation.
+        </p>
+      </article>
+
+      <p class="note">Manuscripts under review, including collaborative work, are not listed here yet.</p>
     </div>
   </section>
 
@@ -378,9 +390,9 @@
         </div>
         <p class="role">Research Visitor, Mechanical Systems Control Laboratory · Mentor: Dr. Ruihai Wu · Faculty: Prof. Masayoshi Tomizuka</p>
         <ul>
-          <li>Restored control of the Dexmate Vega and Sharpa dexterous hands, and rerouted internal cabling to support mobile manipulation.</li>
-          <li>Developed Quest and Wuji glove teleoperation for Dexmate, designed a PICO-based teleoperation setup for Unitree G1, and tested multi-camera point cloud fusion.</li>
-          <li>Designed tactile sensor mounting hardware and deployed a tactile-aware world action model on Sharpa hardware for contact-rich manipulation.</li>
+          <li>Restored control of Dexmate Vega and Sharpa hands, and rerouted cabling for mobile manipulation.</li>
+          <li>Developed Quest and Wuji glove teleoperation for Dexmate, designed PICO-based teleoperation for Unitree G1, and tested multi-camera point cloud fusion.</li>
+          <li>Designed GelSight Mini mounting hardware and deployed tactile-aware policies on Sharpa hardware.</li>
         </ul>
       </div>
 
@@ -391,10 +403,8 @@
         </div>
         <p class="role">M.S. Student Researcher · Advisor: Prof. Han Liu</p>
         <ul>
-          <li>Worked on diffusion models, flow matching, and reinforcement learning, with a focus on generative policy learning and optimization.</li>
-          <li>Investigated likelihood-free reinforcement learning fine-tuning of diffusion and flow-based policies.</li>
-          <li>Led the experimental evaluation for DoobPO (NeurIPS 2026): diagnosed interactions among three jointly trained networks and adjusted optimization parameters to stabilize training.</li>
-          <li>Applied generative modeling and reinforcement learning to robotic manipulation, including policy training and evaluation in physics-based simulation.</li>
+          <li>Studied diffusion and flow matching for generative policy learning, implemented RL fine-tuning, and evaluated policies in physics-based simulation.</li>
+          <li>Diagnosed training collapse arising from interactions among jointly optimized networks, and stabilized training by adjusting optimization parameters.</li>
         </ul>
       </div>
 
