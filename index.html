@@ -1,464 +1,182 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yu Xiao</title>
 <meta name="description" content="Yu Xiao: robot learning researcher working on scalable physical simulation, tactile perception, and contact-rich manipulation.">
-<meta name="author" content="Yu Xiao">
-<link rel="canonical" href="https://tianmanyue.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Yu Xiao">
-<meta property="og:description" content="Generating physical experience at scale for robot learning.">
-<meta property="og:url" content="https://tianmanyue.github.io/">
+<meta name="author" content="Yu Xiao"><link rel="canonical" href="https://tianmanyue.github.io/">
+<meta property="og:type" content="website"><meta property="og:title" content="Yu Xiao"><meta property="og:description" content="Generating physical experience at scale for robot learning."><meta property="og:url" content="https://tianmanyue.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e5a61'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fafaf7'%3EYX%3C/text%3E%3C/svg%3E">
-<script>
-  // Apply a saved theme before first paint. Without one, the page follows the system setting.
-  try {
-    var saved = localStorage.getItem('theme');
-    if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
-  } catch (e) {}
-</script>
-<style>
-  :root {
-    --bg: #fafaf7;
-    --text: #1c2024;
-    --muted: #59616a;
-    --faint: #878e96;
-    --line: rgba(28, 32, 36, 0.13);
-    --accent: #0e5a61;
-    --accent-soft: rgba(14, 90, 97, 0.09);
-    --selection: #c9e4e4;
-    --pad: clamp(1.15rem, 5vw, 3rem);
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #14171a;
-      --text: #e9e7e2;
-      --muted: #a6adb4;
-      --faint: #7f868d;
-      --line: rgba(233, 231, 226, 0.15);
-      --accent: #78c9ce;
-      --accent-soft: rgba(120, 201, 206, 0.12);
-      --selection: #2f5557;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #14171a;
-    --text: #e9e7e2;
-    --muted: #a6adb4;
-    --faint: #7f868d;
-    --line: rgba(233, 231, 226, 0.15);
-    --accent: #78c9ce;
-    --accent-soft: rgba(120, 201, 206, 0.12);
-    --selection: #2f5557;
-    color-scheme: dark;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--sans);
-    font-size: 1rem;
-    line-height: 1.68;
-    -webkit-font-smoothing: antialiased;
-  }
-  ::selection { background: var(--selection); }
-  a { color: var(--accent); text-decoration: none; text-underline-offset: 0.22em; }
-  a:hover { text-decoration: underline; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-  p { margin: 0; }
-  p + p { margin-top: 0.85rem; }
-  strong { font-weight: 650; }
-
-  .wrap { width: min(100% - var(--pad) * 2, 920px); margin-inline: auto; }
-  .skip { position: absolute; left: -999px; top: 0; padding: 0.5rem 0.8rem; background: var(--bg); z-index: 20; }
-  .skip:focus { left: 0.5rem; top: 0.5rem; }
-
-  /* Top bar */
-  .topbar { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
-  .topbar .wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1.1rem; min-height: 3.6rem; }
-  .brand { order: 1; margin-right: auto; color: var(--text); font-family: var(--serif); font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
-  .brand:hover { text-decoration: none; color: var(--accent); }
-  .nav { order: 2; display: flex; align-items: center; gap: 1.4rem; }
-  .nav a { color: var(--muted); font-size: 0.88rem; padding: 0.6rem 0; }
-  .nav a:hover { color: var(--accent); }
-  .theme-toggle {
-    order: 3; display: inline-grid; place-items: center; width: 2rem; height: 2rem; padding: 0;
-    border: 0; background: transparent; color: var(--muted); cursor: pointer;
-  }
-  .theme-toggle:hover { color: var(--text); }
-  .theme-toggle svg { width: 1.05rem; height: 1.05rem; display: block; }
-
-  /* Hero */
-  .hero { padding: clamp(2.2rem, 6vw, 4rem) 0 0.5rem; scroll-margin-top: 4.5rem; }
-  .hero h1 {
-    margin: 0; font-family: var(--serif); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1;
-    font-size: clamp(2.3rem, 6vw, 3.3rem);
-  }
-  .tagline { margin-top: 0.65rem; color: var(--muted); font-size: 1.02rem; }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; margin-top: 1.6rem; align-items: start; }
-  .hero-grid.has-photo { grid-template-columns: 148px minmax(0, 1fr); }
-  .portrait { width: 100%; height: auto; display: block; border-radius: 4px; }
-  .bio { font-size: 1.06rem; max-width: 46rem; }
-  .callout {
-    margin-top: 1.15rem; padding: 0.7rem 0.95rem; max-width: 46rem;
-    border-inline-start: 3px solid var(--accent); background: var(--accent-soft);
-  }
-  .links { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; margin-top: 1.2rem; font-size: 0.93rem; }
-  .links a::after { content: " \2197"; font-size: 0.85em; }
-
-  /* Sections */
-  section.block {
-    display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem;
-    padding: clamp(2.1rem, 5vw, 3.1rem) 0 0; scroll-margin-top: 4rem;
-  }
-  .label h2 {
-    margin: 0; color: var(--muted); font-size: 0.78rem; font-weight: 650;
-    letter-spacing: 0.13em; text-transform: uppercase; line-height: 1.9;
-  }
-  .content { min-width: 0; }
-  .subhead {
-    margin: 2.1rem 0 0; color: var(--faint); font-size: 0.78rem; font-weight: 650;
-    letter-spacing: 0.1em; text-transform: uppercase;
-  }
-  .subhead:first-child { margin-top: 0.1rem; }
-  .subhead + .entry, .subhead + .card { margin-top: 0; padding-top: 0.75rem; border-top: 0; }
-
-  .themes { margin: 0.9rem 0 0; padding: 0; list-style: none; }
-  .themes li { padding-left: 1.05rem; position: relative; }
-  .themes li + li { margin-top: 0.55rem; }
-  .themes li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.42rem; height: 2px; background: var(--accent); }
-
-  .news { margin: 0; padding: 0; list-style: none; }
-  .news li { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 0.9rem; }
-  .news li + li { margin-top: 0.6rem; }
-  .news time { color: var(--faint); font-size: 0.9rem; font-variant-numeric: tabular-nums; padding-top: 0.08rem; }
-
-  /* Project cards and publications */
-  .card { padding: 1.3rem 0 1.45rem; border-top: 1px solid var(--line); }
-  .card:first-of-type { margin-top: 0.75rem; }
-  .card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem 1rem; }
-  .area { color: var(--faint); font-size: 0.82rem; }
-  .chip {
-    display: inline-block; padding: 0.08rem 0.55rem; border: 1px solid var(--line); border-radius: 999px;
-    color: var(--muted); font-size: 0.76rem; white-space: nowrap;
-  }
-  .chip.accepted { border-color: transparent; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-  .card h3 {
-    margin: 0.4rem 0 0; font-family: var(--serif); font-size: 1.24rem; font-weight: 700;
-    line-height: 1.32; letter-spacing: -0.005em;
-  }
-  .byline { margin-top: 0.3rem; color: var(--muted); font-size: 0.92rem; }
-  .byline strong { color: var(--text); }
-  .card .desc { margin-top: 0.7rem; }
-  .card-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
-  .card-body.has-media { grid-template-columns: 220px minmax(0, 1fr); margin-top: 0.8rem; }
-  .card-body.has-media .desc { margin-top: 0; }
-  .card-body img, .card-body video { width: 100%; height: auto; display: block; border-radius: 4px; }
-  .card h3 a { color: inherit; }
-  .card h3 a:hover { color: var(--accent); }
-  .fine { margin-top: 0.3rem; color: var(--faint); font-size: 0.84rem; }
-  .pub { padding: 0.95rem 0 1rem; border-top: 1px solid var(--line); }
-  .subhead + .pub { border-top: 0; padding-top: 0.75rem; }
-  .pub h3 { margin: 0; font-size: 1rem; font-weight: 650; line-height: 1.4; }
-  .pub .byline { font-size: 0.9rem; }
-  .pub .desc { margin-top: 0.35rem; font-size: 0.95rem; }
-  .pub .status { margin-top: 0.3rem; color: var(--faint); font-size: 0.84rem; }
-  .note { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.93rem; }
-
-  /* Experience and education */
-  .entry { padding: 1.15rem 0 1.25rem; border-top: 1px solid var(--line); }
-  .entry:first-of-type { margin-top: 0.75rem; }
-  .entry-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.1rem 1rem; }
-  .entry h3 { margin: 0; font-size: 1.05rem; font-weight: 650; }
-  .dates { color: var(--faint); font-size: 0.88rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .role { margin-top: 0.1rem; color: var(--muted); font-size: 0.95rem; }
-  .entry ul { margin: 0.6rem 0 0; padding-left: 1.15rem; }
-  .entry li + li { margin-top: 0.35rem; }
-  .entry li::marker { color: var(--faint); }
-
-  footer { margin-top: clamp(3rem, 7vw, 4.5rem); padding: 1.3rem 0 2.2rem; border-top: 1px solid var(--line); color: var(--faint); font-size: 0.84rem; }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 1rem; }
-
-  @media (min-width: 820px) {
-    section.block { grid-template-columns: 9.5rem minmax(0, 1fr); gap: 2rem; }
-    .label h2 { position: sticky; top: 4.6rem; }
-    .card:first-of-type, .entry:first-of-type { margin-top: 0; }
-    .content > .card:first-child, .content > .entry:first-child { border-top: 0; padding-top: 0; }
-  }
-  @media (max-width: 560px) {
-    .topbar .wrap { padding: 0.45rem 0 0.1rem; }
-    .nav { order: 4; width: 100%; justify-content: space-between; gap: 0.6rem; overflow-x: auto; }
-    .nav a { font-size: 0.84rem; white-space: nowrap; }
-    .hero, section.block { scroll-margin-top: 6.2rem; }
-    .hero-grid.has-photo { grid-template-columns: 1fr; }
-    .hero-grid.has-photo .portrait { width: 120px; }
-    .card-body.has-media { grid-template-columns: 1fr; }
-    .news li { grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0.6rem; }
-  }
-  @media print {
-    .topbar, .theme-toggle { display: none; }
-    body { background: #fff; color: #000; }
-  }
-</style>
-</head>
-<body>
+<script>try{var s=localStorage.getItem('theme');if(s==='light'||s==='dark')document.documentElement.setAttribute('data-theme',s)}catch(e){}</script>
+<style>:root{--bg:#fafaf7;--text:#1c2024;--muted:#59616a;--faint:#7c848c;--line:rgba(28,32,36,.13);--accent:#0e5a61;--mark:#d5e8e6;--thumb:#eceeea;color-scheme:light}
+[data-theme=dark]{--bg:#14171a;--text:#e9e7e2;--muted:#a6adb4;--faint:#8a9199;--line:rgba(233,231,226,.16);--accent:#7cc7c9;--mark:#1f4347;--thumb:#20252a;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14171a;--text:#e9e7e2;--muted:#a6adb4;--faint:#8a9199;--line:rgba(233,231,226,.16);--accent:#7cc7c9;--mark:#1f4347;--thumb:#20252a;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--bg);padding:8px 12px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.bar .wrap{display:flex;align-items:center;gap:24px;height:58px}.brand{font-weight:650;color:var(--text);margin-right:auto}
+.bar nav{display:flex;gap:24px;font-size:14.5px}.bar nav a{color:var(--muted)}.bar nav a:hover{color:var(--text)}#theme{width:34px;height:34px;border:0;background:none;color:var(--muted);cursor:pointer;padding:8px}#theme svg{display:block;width:18px}
+.block{padding:44px 0 8px}h2{font-size:24px;line-height:1.25;font-weight:640;letter-spacing:-.01em;margin:0 0 18px}h3,h4,p,ul,ol{margin:0}
+.hero p+p{margin-top:12px}.hero.has-photo{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:start}.portrait{width:150px;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.contact{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:15px}.contact a::after{content:" ↗";font-size:.8em}
+.vision{margin-top:26px;padding:2px 0 2px 20px;border-left:3px solid var(--accent)}.vision h3{font-size:17px;color:var(--accent);margin-bottom:6px}.vision ul{margin-top:10px;padding-left:20px}.vision li+li{margin-top:8px}mark{background:var(--mark);color:inherit;padding:1px 4px;border-radius:2px;font-weight:600}
+.news{list-style:none;padding:0}.news li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:5px 0}.news time{color:var(--muted);font-size:14.5px;padding-top:1px}
+.h2row{display:flex;justify-content:space-between;align-items:baseline}.h2row small{color:var(--muted)}
+.index{display:flex;flex-wrap:wrap;gap:8px}.index a{font-size:14px;line-height:1.3;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:6px 10px}.index a:hover{color:var(--text);border-color:var(--accent);text-decoration:none}.index span{margin-left:7px;color:var(--faint);font-variant-numeric:tabular-nums}
+.group{margin-top:42px}.group-head{border-bottom:1px solid var(--line);padding-bottom:10px}.group-head h3{font-size:19px;font-weight:640;line-height:1.3}.group-head p{color:var(--muted);font-size:15px;margin-top:2px}
+.group ol{list-style:none;padding:0}.pub{display:grid;grid-template-columns:264px minmax(0,1fr);gap:26px;padding:22px 0;border-bottom:1px solid var(--line)}.pub:last-child{border-bottom:0}
+.shots{position:relative;display:grid;gap:8px;align-content:start}.shots video,.shots img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--thumb);border-radius:5px;border:1px solid var(--line)}
+.badge{position:absolute;left:8px;top:8px;z-index:1;background:#0e5a61;color:#fff;font-size:12px;font-weight:600;line-height:1;padding:5px 7px;border-radius:3px}
+.pub h4{font-size:17px;line-height:1.38;font-weight:640}.pub h4 a{color:var(--text)}.pub h4 a:hover{color:var(--accent)}.authors{font-size:14.5px;line-height:1.55;color:var(--muted);margin-top:5px}.authors strong{color:var(--text)}
+.venue{font-size:14.5px;font-style:italic;margin-top:4px}.venue.acc{color:var(--accent);font-weight:600}.what{font-size:15px;line-height:1.55;margin-top:7px}
+.btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}.btns a{font-size:13px;line-height:1;color:var(--text);border:1px solid currentColor;border-radius:4px;padding:6px 10px}.btns a:hover{background:var(--text);color:var(--bg);text-decoration:none}
+.job{padding:0 0 22px}.job>div{display:flex;justify-content:space-between;gap:20px;align-items:baseline}.job h3{font-size:17px;font-weight:640}.job span{color:var(--muted);font-size:14.5px;white-space:nowrap}.role{color:var(--muted);font-size:15px}.job ul{margin-top:8px;padding-left:20px}.job li+li{margin-top:4px}
+footer{border-top:1px solid var(--line);margin-top:36px}footer .wrap{display:flex;justify-content:space-between;gap:20px;padding-top:22px;padding-bottom:34px;color:var(--muted);font-size:14px}
+@media(max-width:720px){.wrap{padding:0 18px}.bar nav{gap:14px;font-size:13.5px}.bar .wrap{gap:12px}.bar nav a[href="#about"]{display:none}.pub{grid-template-columns:1fr;gap:14px}.shots:has(>:nth-child(2):not(.badge)){grid-template-columns:1fr 1fr}.shots .badge+img{grid-column:1/-1}.hero.has-photo{grid-template-columns:1fr}.news li{grid-template-columns:78px 1fr;gap:12px}.job>div{flex-direction:column;gap:0}}
+</style></head><body id="top">
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="#top">Yu Xiao</a>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
-    </button>
-    <nav class="nav" aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#news">News</a>
-      <a href="#research">Research</a>
-      <a href="#publications">Publications</a>
-      <a href="#experience">Experience</a>
-    </nav>
-  </div>
-</header>
-
+<header class="bar"><div class="wrap"><a class="brand" href="#top">Yu Xiao</a>
+<nav aria-label="Sections"><a href="#about">About</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Experience</a></nav>
+<button id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div></header>
 <main id="main" class="wrap">
 
-  <section class="hero" id="top" aria-labelledby="name">
-    <h1 id="name">Yu Xiao</h1>
-    <p class="tagline">Generating physical experience at scale for robot learning</p>
+<section id="about" class="block"><h2>About</h2>
+ <div class="hero"><div>
+ <p>I am a robot learning researcher. I received my M.S. in Statistics and Data Science from <a href="https://www.northwestern.edu/" target="_blank" rel="noopener">Northwestern University</a>, advised by Prof. <a href="https://magics.cs.northwestern.edu/" target="_blank" rel="noopener">Han Liu</a>, and from June to November 2026 I was a research visitor with the <a href="https://msc.berkeley.edu/" target="_blank" rel="noopener">MSC Lab</a> at <strong>UC Berkeley</strong>, working with Prof. <a href="https://msc.berkeley.edu/people/tomizuka.html" target="_blank" rel="noopener">Masayoshi Tomizuka</a>, Dr. <a href="https://zhanwei.site/" target="_blank" rel="noopener">Wei Zhan</a>, and Dr. <a href="https://warshallrho.github.io/" target="_blank" rel="noopener">Ruihai Wu</a>.</p>
+ <p><u>I am seeking Fall 2027 Ph.D. opportunities</u> in robotics. I welcome conversations about research and collaborations.</p></div></div>
+ <p class="contact"><a href="mailto:yuxiao2026@u.northwestern.edu">yuxiao2026@u.northwestern.edu</a><a href="https://scholar.google.com/citations?user=nyK2aymIOWgC&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://github.com/Tianmanyue" target="_blank" rel="noopener">GitHub</a></p>
+ <div class="vision"><h3>Research Interest</h3>
+  <p>Robots learn from physical experience, and real experience is slow to collect. My research is about <mark>generating physical experience at scale</mark> and turning it into policies that <mark>work through contact</mark> on real robots. It has three parts:</p>
+  <ul><li><strong>Simulation as a source of experience.</strong> Infrastructure that turns a simulator into executable demonstrations, across rigid and deformable objects, instruments, people and many robot bodies.</li>
+  <li><strong>Touch.</strong> Tactile simulation for fingertips, palms and the whole body, calibrated with physics so that what is learned in simulation carries over to real sensors.</li>
+  <li><strong>Models that act on it.</strong> World-action models that predict what a robot will see and feel, and reinforcement learning for generative policies.</li></ul></div>
+</section>
 
-    <!-- To add a portrait: save it as assets/img/portrait.jpg, add the class "has-photo" to the
-         div below, and uncomment the <img> line. -->
-    <div class="hero-grid" id="about">
-      <!-- <img class="portrait" src="assets/img/portrait.jpg" alt="Portrait of Yu Xiao" width="296" height="296"> -->
-      <div>
-        <div class="bio">
-          <p>
-            I am a robot learning researcher. I received my M.S. in Statistics and Data Science from
-            <a href="https://www.northwestern.edu/">Northwestern University</a>, advised by
-            Prof. <a href="https://magics.cs.northwestern.edu/">Han Liu</a>, and from June to November 2026
-            I was a research visitor with the
-            <a href="https://msc.berkeley.edu/">MSC Lab</a> at UC Berkeley, working with
-            Prof. <a href="https://msc.berkeley.edu/people/tomizuka.html">Masayoshi Tomizuka</a>,
-            Dr. Wei Zhan, and Dr. <a href="https://warshallrho.github.io/">Ruihai Wu</a>.
-          </p>
-          <p>
-            My research is about generating physical experience at scale for robot learning. I build
-            simulation and data-generation systems for contact-rich manipulation, with a focus on tactile
-            perception and world-action models, and I deploy the resulting policies on real robots.
-          </p>
-        </div>
-        <p class="callout"><strong>I am seeking Fall 2027 Ph.D. opportunities in robotics.</strong>
-          I welcome conversations about research and collaborations.</p>
-        <div class="links">
-          <a href="https://scholar.google.com/citations?user=nyK2aymIOWgC&amp;hl=en">Google Scholar</a>
-          <a href="https://github.com/Tianmanyue">GitHub</a>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="news" class="block"><h2>News</h2><ul class="news">
+ <li><time>Oct 2026</time><p><strong>A Survey of the OpenClaw Ecosystem</strong> was accepted to TMLR (<a href="https://openreview.net/forum?id=2jyFogNCx7" target="_blank" rel="noopener">Paper</a>).</p></li>
+ <li><time>Sep 2026</time><p><strong>Doob-Based Generative Policy Optimization</strong> was accepted to NeurIPS 2026 as a poster (<a href="https://openreview.net/forum?id=ZxbHSaoFK1" target="_blank" rel="noopener">Paper</a>).</p></li>
+ <li><time>Jun 2026</time><p>The <strong>MagicSim</strong> technical report is on <a href="https://arxiv.org/abs/2606.17511" target="_blank" rel="noopener">arXiv</a>.</p></li>
+ <li><time>Jun 2026</time><p>Joined the MSC Lab at UC Berkeley as a research visitor.</p></li>
+ <li><time>Sep 2025</time><p>Passed the Ph.D.-level qualifying exam at Northwestern University.</p></li></ul></section>
 
-  <section class="block" id="interests" aria-labelledby="interests-title">
-    <div class="label"><h2 id="interests-title">Interests</h2></div>
-    <div class="content">
-      <p>
-        Scalable physical simulation and data generation, contact-rich manipulation, tactile perception,
-        world-action models, reinforcement learning, and sim-to-real transfer.
-      </p>
-    </div>
-  </section>
-
-  <section class="block" id="news" aria-labelledby="news-title">
-    <div class="label"><h2 id="news-title">News</h2></div>
-    <div class="content">
-      <ul class="news">
-        <li><time>Oct 2026</time><span><em>A Survey of the OpenClaw Ecosystem</em> was accepted to TMLR.</span></li>
-        <li><time>Sep 2026</time><span><em>Doob-Based Generative Policy Optimization</em> was accepted to NeurIPS 2026 as a poster.</span></li>
-        <li><time>Jun 2026</time><span>The <em>MagicSim</em> technical report is on <a href="https://arxiv.org/abs/2606.17511">arXiv</a>.</span></li>
-        <li><time>Jun 2026</time><span>Joined the MSC Lab at UC Berkeley as a research visitor.</span></li>
-        <li><time>Sep 2025</time><span>Passed the Ph.D.-level qualifying exam at Northwestern University.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="block" id="research" aria-labelledby="research-title">
-    <div class="label"><h2 id="research-title">Research</h2></div>
-    <div class="content">
-
-      <!-- To add a figure or video to a card: wrap the description in
-           <div class="card-body has-media"> <img src="assets/img/projects/NAME.webp" alt="..."> <p class="desc">...</p> </div> -->
-
-      <article class="card">
-        <div class="card-top">
-          <span class="area">Tactile simulation · World-action models</span>
-          <span class="chip">Under review</span>
-        </div>
-        <h3>UniTacLab: A Unified Benchmark and World-Action Model for Contact-Rich Manipulation</h3>
-        <p class="byline"><strong>Yu Xiao</strong> · co-first author (equal contribution)</p>
-        <p class="desc">
-          UniTacLab unifies configurable whole-body tactile simulation across sensing modalities and backends for over 100 rigid and deformable manipulation tasks, with a tactile-aware world-action model that uses physics-supervised tactile representations and kinematics-guided visual–tactile fusion.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="card-top">
-          <span class="area">Visuotactile sensing · Sim-to-real</span>
-          <span class="chip">Under review</span>
-        </div>
-        <h3>NeuralViTac: Scalable Visuotactile Simulation through Calibrated Physics Distillation</h3>
-        <p class="byline"><strong>Yu Xiao</strong> · co-first author (equal contribution)</p>
-        <p class="desc">
-          NeuralViTac distills calibrated contact physics into scalable visuotactile simulation and physical estimation from real tactile images, with device adaptation that does not require real force labels.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="card-top">
-          <span class="area">Laboratory automation · Benchmark</span>
-          <span class="chip">Under review</span>
-        </div>
-        <h3>AutoBioLab</h3>
-        <p class="byline"><strong>Yu Xiao</strong> · co-first author (equal contribution)</p>
-        <p class="desc">
-          AutoBioLab introduces a protocol-driven simulation and benchmark for industrial laboratories, integrating routine device–robot workflows with adaptive error recovery by mobile dual-arm robots.
-        </p>
-      </article>
-
-    </div>
-  </section>
-
-  <section class="block" id="publications" aria-labelledby="publications-title">
-    <div class="label"><h2 id="publications-title">Publications</h2></div>
-    <div class="content">
-      <p class="subhead">Accepted</p>
-      <article class="card">
-        <div class="card-top">
-          <span class="area">Reinforcement learning · Generative policies</span>
-          <span class="chip accepted">NeurIPS 2026 · Poster</span>
-        </div>
-        <h3>Doob-Based Generative Policy Optimization</h3>
-        <p class="byline">Maojiang Su, Qijie Zhu, <strong>Yu Xiao</strong>, Shuyang Yu, Minshuo Chen, Zhaoran Wang, Han Liu</p>
-        <p class="desc">
-          Enables PPO and GRPO for diffusion and flow policies with intractable action likelihoods, by
-          decoupling policy improvement from generative learning via Doob’s h-transform.
-        </p>
-      </article>
-      <article class="card">
-        <div class="card-top">
-          <span class="area">Survey</span>
-          <span class="chip accepted">TMLR 2026</span>
-        </div>
-        <h3>A Survey of the OpenClaw Ecosystem: From Platform Extensibility to Constraint Design</h3>
-        <p class="byline">Ziqing Wang, Qijie Zhu, <strong>Yu Xiao</strong>, Marcelina A. Przespolewska, Erik C Nisbet, Han Liu, Kaize Ding</p>
-      </article>
-
-      <p class="subhead">Technical report</p>
-      <article class="card">
-        <div class="card-top">
-          <span class="area">Simulation infrastructure · Data generation</span>
-          <a class="chip" href="https://arxiv.org/abs/2606.17511">arXiv:2606.17511</a>
-        </div>
-        <h3><a href="https://arxiv.org/abs/2606.17511">MagicSim: A Unified Infrastructure for Executable Embodied Interaction</a></h3>
-        <p class="byline">Haoran Lu, Songling Liu, Yue Chen, Guo Ye, Mutian Shen, Shuyang Yu, <strong>Yu Xiao</strong>, Shang Wu, Jiayi Wang, Jianshu Zhang, Jihai Zhao, Xiangtian Gui, Chuye Hong, Yuran Wang, Maojiang Su, Ruihai Wu, Zhaoran Wang, Han Liu</p>
-        <p class="desc">
-          Shared simulation and data-generation infrastructure that combines physics execution, reusable
-          atomic skills, motion planning, and scalable demonstration generation.
-        </p>
-      </article>
-
-      <p class="note">Manuscripts under review, including collaborative work, are not listed here yet.</p>
-    </div>
-  </section>
-
-  <section class="block" id="experience" aria-labelledby="experience-title">
-    <div class="label"><h2 id="experience-title">Experience</h2></div>
-    <div class="content">
-
-      <div class="entry">
-        <div class="entry-head">
-          <h3>University of California, Berkeley</h3>
-          <span class="dates">Jun 2026 – Nov 2026</span>
-        </div>
-        <p class="role">Research Visitor, Mechanical Systems Control Laboratory · Mentor: Dr. Ruihai Wu · Faculty: Prof. Masayoshi Tomizuka</p>
-        <ul>
-          <li>Restored control of Dexmate Vega and Sharpa hands, and rerouted cabling for mobile manipulation.</li>
-          <li>Developed Quest and Wuji glove teleoperation for Dexmate, designed PICO-based teleoperation for Unitree G1, and tested multi-camera point cloud fusion.</li>
-          <li>Designed GelSight Mini mounting hardware and deployed tactile-aware policies on Sharpa hardware.</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <h3>Northwestern University</h3>
-          <span class="dates">Sep 2025 – Aug 2026</span>
-        </div>
-        <p class="role">M.S. Student Researcher · Advisor: Prof. Han Liu</p>
-        <ul>
-          <li>Studied diffusion and flow matching for generative policy learning, implemented RL fine-tuning, and evaluated policies in physics-based simulation.</li>
-          <li>Diagnosed training collapse arising from interactions among jointly optimized networks, and stabilized training by adjusting optimization parameters.</li>
-        </ul>
-      </div>
-
-      <p class="subhead">Education</p>
-
-      <div class="entry">
-        <div class="entry-head">
-          <h3>Northwestern University</h3>
-          <span class="dates">2024 – 2026</span>
-        </div>
-        <p class="role">M.S. in Statistics and Data Science · Advisor: Prof. Han Liu</p>
-      </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <h3>Sun Yat-sen University</h3>
-          <span class="dates">2020 – 2024</span>
-        </div>
-        <p class="role">B.S. in Statistics</p>
-      </div>
-
-      <p class="note">Robots I have worked with: Dexmate Vega, Unitree G1, Dobot X-Trainer, and the Sharpa hand.</p>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Yu Xiao</span>
-    <span>Last updated December 2026</span>
+<section id="publications" class="block"><div class="h2row"><h2>Publications</h2><small>* Equal contribution</small></div>
+ <nav class="index" aria-label="Publication topics"><a href="#g-infra">Infrastructure<span>1</span></a><a href="#g-first">Co-first-author work<span>2</span></a><a href="#g-policy">Policy learning and world models<span>3</span></a><a href="#g-data">Scalable manipulation data<span>2</span></a><a href="#g-dex">Dexterous and bimanual manipulation<span>2</span></a><a href="#g-mobile">Mobile, humanoid and human-centered robots<span>3</span></a><a href="#g-survey">Survey<span>1</span></a></nav>
+ <section class="group" id="g-infra"><div class="group-head"><h3>Infrastructure</h3><p>The shared simulation and data engine behind the robotics projects below.</p></div><ol><li class="pub" id="magicsim">
+ <div class="shots"><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/magicsim.jpg" data-src="assets/media/magicsim.mp4" aria-label="MagicSim clip"></video><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/magicsim2.jpg" data-src="assets/media/magicsim2.mp4" aria-label="MagicSim clip"></video></div>
+ <div class="pub-text"><h4><a href="https://magicsim-demo.netlify.app/" target="_blank" rel="noopener">MagicSim: A Unified Infrastructure for Executable Embodied Interaction</a></h4>
+  <p class="authors">Haoran Lu*, Songling Liu*, Yue Chen*, Guo Ye, Mutian Shen, Shuyang Yu, <strong>Yu Xiao</strong>, Shang Wu, Jiayi Wang, Jianshu Zhang, Jihai Zhao, Xiangtian Gui, Chuye Hong, Yuran Wang, Maojiang Su, Ruihai Wu, Zhaoran Wang, Han Liu</p>
+  <p class="venue">Technical report, arXiv:2606.17511</p>
+  <p class="what">One runtime for physics, reusable skills, motion planning and automatic demonstration generation.</p>
+  <p class="btns"><a href="https://magicsim-demo.netlify.app/" target="_blank" rel="noopener">Website</a><a href="https://arxiv.org/abs/2606.17511" target="_blank" rel="noopener">Paper</a><a href="https://arxiv.org/pdf/2606.17511" target="_blank" rel="noopener">PDF</a></p></div>
+</li></ol></section><section class="group" id="g-first"><div class="group-head"><h3>Co-first-author work</h3><p>Touch over the whole body of the robot, and long routines in the laboratory.</p></div><ol><li class="pub" id="unitaclab">
+ <div class="shots"><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/unitaclab.jpg" data-src="assets/media/unitaclab.mp4" aria-label="UniTacLab clip"></video><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/unitaclab2.jpg" data-src="assets/media/unitaclab2.mp4" aria-label="UniTacLab clip"></video></div>
+ <div class="pub-text"><h4>UniTacLab: A Unified Benchmark and World-Action Model for Contact-Rich Manipulation</h4>
+  <p class="authors">Haoran Lu*, <strong>Yu Xiao*</strong>, Mutian Shen, Zihan Ye, Guo Ye, Xinying Cai, Yiqi Lyu, Masayoshi Tomizuka, Ruihai Wu, Zhaoran Wang, Han Liu, Wei Zhan</p>
+  <p class="venue">Preprint, 2026</p>
+  <p class="what">Whole-body tactile simulation across sensor types for over 100 rigid and deformable tasks, with a world-action model that predicts touch as well as video.</p>
   </div>
-</footer>
+</li><li class="pub" id="autobiolab">
+ <div class="shots"><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/autobiolab.jpg" data-src="assets/media/autobiolab.mp4" aria-label="AutoBioLab clip"></video><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/autobiolab2.jpg" data-src="assets/media/autobiolab2.mp4" aria-label="AutoBioLab clip"></video></div>
+ <div class="pub-text"><h4>AutoBioLab: Toward Adaptive, Reliable, and Efficient Autonomy in Industrial Laboratories</h4>
+  <p class="authors">Haoran Lu*, <strong>Yu Xiao*</strong>, Guo Ye, Yibo Wen, Mutian Shen, Yihao Tao, Yanxin Peng, Shang Wu, Jiayi Wang, Jiale Chen, Zhaoran Wang, Han Liu</p>
+  <p class="venue">Preprint, 2026</p>
+  <p class="what">A protocol-driven laboratory benchmark: instruments and robots run routine work together, and mobile dual-arm robots recover when something goes wrong.</p>
+  </div>
+</li></ol></section><section class="group" id="g-policy"><div class="group-head"><h3>Policy learning and world models</h3><p>How policies improve from reward, from counterfactual play, and from the unexpected.</p></div><ol><li class="pub" id="doobpo">
+ <div class="shots"><img loading="lazy" width="640" height="360" src="assets/media/doobpo.jpg" alt="Doob-Based Generative Policy Optimization"></div>
+ <div class="pub-text"><h4><a href="https://openreview.net/forum?id=ZxbHSaoFK1" target="_blank" rel="noopener">Doob-Based Generative Policy Optimization</a></h4>
+  <p class="authors">Maojiang Su, Qijie Zhu, <strong>Yu Xiao</strong>, Shuyang Yu, Minshuo Chen, Zhaoran Wang, Han Liu</p>
+  <p class="venue acc">NeurIPS 2026 (Poster)</p>
+  <p class="what">Enables PPO and GRPO for diffusion and flow policies whose action likelihoods are intractable, through Doob’s h-transform.</p>
+  <p class="btns"><a href="https://openreview.net/forum?id=ZxbHSaoFK1" target="_blank" rel="noopener">Paper</a><a href="https://neurips.cc/virtual/2026/poster/151534" target="_blank" rel="noopener">NeurIPS page</a></p></div>
+</li><li class="pub" id="playwam">
+ <div class="shots"><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/playwam.jpg" data-src="assets/media/playwam.mp4" aria-label="PlayWAM clip"></video></div>
+ <div class="pub-text"><h4>PlayWAM: Learning Dynamics and Value in World Action Models through Controlled Counterfactual Play</h4>
+  <p class="authors">Songling Liu, Haoran Lu, Boyu Zheng, <strong>Yu Xiao</strong>, Zihao Liu, Ruiqi Huang, Yue Chen, Haoyun Li, Yuchuang Tong, Zhengtao Zhang, Xingang Wang</p>
+  <p class="venue">Preprint, 2026</p>
+  <p class="what">Learns dynamics from every counterfactual future, but imitates only the segments that succeed.</p>
+  </div>
+</li><li class="pub" id="rubicon">
+ <div class="shots"><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/rubicon.jpg" data-src="assets/media/rubicon.mp4" aria-label="Rubicon clip"></video></div>
+ <div class="pub-text"><h4><a href="https://magicsim-demo.netlify.app/sites/rubicon/" target="_blank" rel="noopener">Rubicon: Cross-Embodiment Counterfactual Evaluation of Responses to Unexpected Events</a></h4>
+  <p class="authors">Haoran Lu, Yanxin Peng, Songling Liu, Yiqi Lyu, Mutian Shen, <strong>Yu Xiao</strong>, Yihao Tao, Shang Wu, Masayoshi Tomizuka, Ruihai Wu, Wei Zhan</p>
+  <p class="venue">Preprint, 2026</p>
+  <p class="what">Tests whether a robot should continue, recover or stop, using paired executions of the same unexpected event.</p>
+  <p class="btns"><a href="https://magicsim-demo.netlify.app/sites/rubicon/" target="_blank" rel="noopener">Website</a></p></div>
+</li></ol></section><section class="group" id="g-data"><div class="group-head"><h3>Scalable manipulation data</h3><p>Where training data comes from, and what it takes to generalize.</p></div><ol><li class="pub" id="annotateanything">
+ <div class="shots"><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/annotateanything.jpg" data-src="assets/media/annotateanything.mp4" aria-label="AnnotateAnything clip"></video></div>
+ <div class="pub-text"><h4><a href="https://magicsim-demo.netlify.app/sites/annotateanything/" target="_blank" rel="noopener">AnnotateAnything: Automatic Annotation of 3D Assets for Robot Manipulation</a></h4>
+  <p class="authors">Haoran Lu, Mutian Shen, Shuyang Yu, <strong>Yu Xiao</strong>, Songling Liu, Jianshu Zhang, Shang Wu, Yue Chen, Guo Ye, Jiayi Wang, Zhaoran Wang, Han Liu</p>
+  <p class="venue">Preprint, 2026</p>
+  <p class="what">Turns 17,005 passive 3D assets into manipulation-ready ones with about 100 million physics-validated annotations.</p>
+  <p class="btns"><a href="https://magicsim-demo.netlify.app/sites/annotateanything/" target="_blank" rel="noopener">Website</a></p></div>
+</li><li class="pub" id="magicdojo">
+ <div class="shots"><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/magicdojo.jpg" data-src="assets/media/magicdojo.mp4" aria-label="MagicDojo clip"></video></div>
+ <div class="pub-text"><h4>MagicDojo: Is Robot Generalization Limited by Data or Learning Methods?</h4>
+  <p class="authors">Haoran Lu, Songling Liu, Yihao Tao, Yanxin Peng, <strong>Yu Xiao</strong>, Mutian Shen, Yiqi Lyu, Chensheng Peng, Chaojun Ni, Boyu Zheng, Ruihai Wu, Masayoshi Tomizuka, Wei Zhan</p>
+  <p class="venue">Preprint, 2026</p>
+  <p class="what">Varies data quantity and physical coverage separately, across six levels of generalization and nine physical regimes.</p>
+  </div>
+</li></ol></section><section class="group" id="g-dex"><div class="group-head"><h3>Dexterous and bimanual manipulation</h3><p>Hands and arms that move fast, and help each other see.</p></div><ol><li class="pub" id="eurhythmia">
+ <div class="shots"><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/eurhythmia.jpg" data-src="assets/media/eurhythmia.mp4" aria-label="Eurhythmia clip"></video></div>
+ <div class="pub-text"><h4>Eurhythmia: A Frequency-Structured System for Mobile Dexterous Manipulation</h4>
+  <p class="authors">Haoran Lu, Mutian Shen, Jiakai Chen, Chensheng Peng, Yiqi Lyu, Zewei Zhou, <strong>Yu Xiao</strong>, Yanxin Peng, Yihao Tao, Zhaoran Wang, Han Liu</p>
+  <p class="venue">Preprint, 2026</p>
+  <p class="what">Models fast finger motion and slower body motion at their own frequencies.</p>
+  </div>
+</li><li class="pub" id="erlang">
+ <div class="shots"><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/erlang.jpg" data-src="assets/media/erlang.mp4" aria-label="Erlang clip"></video></div>
+ <div class="pub-text"><h4><a href="https://magicsim-demo.netlify.app/sites/erlang/" target="_blank" rel="noopener">Erlang: Turning the Idle Arm into a Camera for Bimanual and Humanoid Manipulation</a></h4>
+  <p class="authors">Haoran Lu, Yihao Tao, Mutian Shen, <strong>Yu Xiao</strong>, Yiqi Lyu, Yanxin Peng, Jianshu Zhang, Changyi Yang, Jiayi Wang, Jiale Chen, Zhaoran Wang, Han Liu</p>
+  <p class="venue">Preprint, 2026</p>
+  <p class="what">Moves the wrist camera of the idle arm to where the working arm needs to see.</p>
+  <p class="btns"><a href="https://magicsim-demo.netlify.app/sites/erlang/" target="_blank" rel="noopener">Website</a></p></div>
+</li></ol></section><section class="group" id="g-mobile"><div class="group-head"><h3>Mobile, humanoid and human-centered robots</h3><p>Manipulation that moves through a space, and shares it with people.</p></div><ol><li class="pub" id="mosaic">
+ <div class="shots"><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/mosaic.jpg" data-src="assets/media/mosaic.mp4" aria-label="MOSAIC clip"></video></div>
+ <div class="pub-text"><h4>MOSAIC: Cross-Embodiment Mobile Manipulation via Kinematics Action and Task-State Memory</h4>
+  <p class="authors">Haoran Lu, Yiqi Lyu, Chenyu Zhu, Shuyang Yu, Yanxin Peng, Mutian Shen, <strong>Yu Xiao</strong>, Yihao Tao, Michelle Cao, Longzhang Zhu, Changyi Yang, Yangmin Li, Matthew L. Elwin, Zhaoran Wang, Han Liu</p>
+  <p class="venue">Preprint, 2026</p>
+  <p class="what">Connects task-state memory with base and arm actions that follow each robot’s kinematics.</p>
+  </div>
+</li><li class="pub" id="unilocomanip">
+ <div class="shots"><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/unilocomanip.jpg" data-src="assets/media/unilocomanip.mp4" aria-label="UniLocoManip clip"></video></div>
+ <div class="pub-text"><h4>UniLocoManip: Powering Humanoid Loco-Manipulation with Whole-Body Skills</h4>
+  <p class="authors">Haoran Lu, Mutian Shen, Songling Liu, Yanxin Peng, Yihao Tao, Yuming Zhang, <strong>Yu Xiao</strong>, Yiqi Lyu, Chensheng Peng, Masayoshi Tomizuka, Ruihai Wu, Wei Zhan</p>
+  <p class="venue">Preprint, 2026</p>
+  <p class="what">Distills locomotion experts into one whole-body controller that stays steady enough to manipulate.</p>
+  </div>
+</li><li class="pub" id="hrilab">
+ <div class="shots"><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/hrilab.jpg" data-src="assets/media/hrilab.mp4" aria-label="HriLab clip"></video><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/hrilab2.jpg" data-src="assets/media/hrilab2.mp4" aria-label="HriLab clip"></video></div>
+ <div class="pub-text"><h4>HriLab: A Unified System for Safe and Intention-Aware Indoor Human–Robot Interaction</h4>
+  <p class="authors">Haoran Lu, Yiqi Lyu, Yanxin Peng, Longzhang Zhu, Michelle Cao, <strong>Yu Xiao</strong>, Mutian Shen, Chenyu Zhu, Yihao Tao, Yangmin Li, Matthew L. Elwin, Zhaoran Wang, Han Liu</p>
+  <p class="venue">Preprint, 2026</p>
+  <p class="what">Household interaction with people and pets, with supervision on human intention and motion for safer actions.</p>
+  </div>
+</li></ol></section><section class="group" id="g-survey"><div class="group-head"><h3>Survey</h3></div><ol><li class="pub" id="openclaw">
+ <div class="shots"><img loading="lazy" width="640" height="360" src="assets/media/openclaw.jpg" alt="A Survey of the OpenClaw Ecosystem"></div>
+ <div class="pub-text"><h4><a href="https://openreview.net/forum?id=2jyFogNCx7" target="_blank" rel="noopener">A Survey of the OpenClaw Ecosystem: From Platform Extensibility to Constraint Design</a></h4>
+  <p class="authors">Ziqing Wang, Qijie Zhu, <strong>Yu Xiao</strong>, Marcelina A. Przespolewska, Erik C Nisbet, Han Liu, Kaize Ding</p>
+  <p class="venue acc">Transactions on Machine Learning Research (TMLR), 2026</p>
+  
+  <p class="btns"><a href="https://openreview.net/forum?id=2jyFogNCx7" target="_blank" rel="noopener">Paper</a><a href="https://github.com/REAL-Lab-NU/Awesome-OpenClaw-Papers" target="_blank" rel="noopener">Paper list</a></p></div>
+</li></ol></section></section>
 
+<section id="experience" class="block"><h2>Experience</h2>
+ <article class="job"><div><h3>University of California, Berkeley</h3><span>Jun 2026 – Nov 2026</span></div><p class="role">Research Visitor, Mechanical Systems Control Laboratory · Mentor: Dr. Ruihai Wu · Faculty: Prof. Masayoshi Tomizuka</p>
+  <ul><li>Restored control of Dexmate Vega and Sharpa hands, and rerouted cabling for mobile manipulation.</li><li>Developed Quest and Wuji glove teleoperation for Dexmate, designed PICO-based teleoperation for Unitree G1, and tested multi-camera point cloud fusion.</li><li>Designed GelSight Mini mounting hardware and deployed tactile-aware policies on Sharpa hardware.</li></ul></article>
+ <article class="job"><div><h3>Northwestern University</h3><span>Sep 2025 – Aug 2026</span></div><p class="role">M.S. Student Researcher · Advisor: Prof. Han Liu</p>
+  <ul><li>Studied diffusion and flow matching for generative policy learning, implemented RL fine-tuning, and evaluated policies in physics-based simulation.</li><li>Diagnosed training collapse arising from interactions among jointly optimized networks, and stabilized training by adjusting optimization parameters.</li></ul></article></section>
+
+<section id="education" class="block"><h2>Education</h2>
+ <article class="job"><div><h3>Northwestern University</h3><span>2024 – 2026</span></div><p class="role">M.S. in Statistics and Data Science</p></article>
+ <article class="job"><div><h3>Sun Yat-sen University</h3><span>2020 – 2024</span></div><p class="role">B.S. in Statistics</p></article></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Yu Xiao</span><span>Last updated December 2026</span><a href="#top">Back to top</a></div></footer>
 <script>
-  (function () {
-    var root = document.documentElement;
-    var button = document.getElementById('theme-toggle');
-    function current() {
-      var set = root.getAttribute('data-theme');
-      if (set) return set;
-      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    function label() {
-      button.setAttribute('aria-label', current() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    }
-    button.addEventListener('click', function () {
-      var next = current() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      label();
-    });
-    label();
-  })();
-</script>
-</body>
-</html>
+(function(){var r=document.documentElement,b=document.getElementById('theme');
+function cur(){return r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+b.onclick=function(){var n=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}};
+var v=[].slice.call(document.querySelectorAll('video[data-src]'));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){if(!x.src)x.src=x.dataset.src;var p=x.play();if(p)p.catch(function(){})}else x.pause()})},{rootMargin:'150px'});
+v.forEach(function(x){o.observe(x)})})();
+</script></body></html>
