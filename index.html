@@ -32,6 +32,9 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-syste
 .job{padding:0 0 22px}.job>div{display:flex;justify-content:space-between;gap:20px;align-items:baseline}.job h3{font-size:17px;font-weight:640}.job span{color:var(--muted);font-size:14.5px;white-space:nowrap}.role{color:var(--muted);font-size:15px}.job ul{margin-top:8px;padding-left:20px}.job li+li{margin-top:4px}
 footer{border-top:1px solid var(--line);margin-top:36px}footer .wrap{display:flex;justify-content:space-between;gap:20px;padding-top:22px;padding-bottom:34px;color:var(--muted);font-size:14px}
 @media(max-width:720px){.wrap{padding:0 18px}.bar nav{gap:14px;font-size:13.5px}.bar .wrap{gap:12px}.bar nav a[href="#about"]{display:none}.pub{grid-template-columns:1fr;gap:14px}.shots:has(>:nth-child(2):not(.badge)){grid-template-columns:1fr 1fr}.shots .badge+img{grid-column:1/-1}.hero.has-photo{grid-template-columns:1fr}.news li{grid-template-columns:78px 1fr;gap:12px}.job>div{flex-direction:column;gap:0}}
+
+.refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.refs a{font-size:13px;line-height:1.3;color:var(--accent);border:1px solid var(--line);border-radius:4px;padding:3px 8px}.refs a:hover{border-color:var(--accent);text-decoration:none}
+.pub{scroll-margin-top:80px}
 </style></head><body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="wrap"><a class="brand" href="#top">Yu Xiao</a>
@@ -46,9 +49,9 @@ footer{border-top:1px solid var(--line);margin-top:36px}footer .wrap{display:fle
  <p class="contact"><a href="mailto:yuxiao2026@u.northwestern.edu">yuxiao2026@u.northwestern.edu</a><a href="https://scholar.google.com/citations?user=nyK2aymIOWgC&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></p>
  <div class="vision"><h3>Research Interest</h3>
   <p>Robots learn from physical experience, and real experience is slow to collect. My research is about <mark>generating physical experience at scale</mark> and turning it into policies that <mark>work through contact</mark> on real robots. It has three parts:</p>
-  <ul><li><strong>Simulation as a source of experience.</strong> Infrastructure that turns a simulator into executable demonstrations, across rigid and deformable objects, instruments, people and many robot bodies.</li>
-  <li><strong>Touch.</strong> Tactile simulation for fingertips, palms and the whole body, calibrated with physics so that what is learned in simulation carries over to real sensors.</li>
-  <li><strong>Models that act on it.</strong> World-action models that predict what a robot will see and feel, and reinforcement learning for generative policies.</li></ul></div>
+  <ul><li><strong>Simulation as a source of experience.</strong> Infrastructure that turns a simulator into executable demonstrations, across rigid and deformable objects, instruments, people and many robot bodies.<span class="refs"><a href="#magicsim">MagicSim</a><a href="#autobiolab">AutoBioLab</a><a href="#annotateanything">AnnotateAnything</a><a href="#magicdojo">MagicDojo</a></span></li>
+  <li><strong>Touch.</strong> Tactile simulation for fingertips, palms and the whole body, calibrated with physics so that what is learned in simulation carries over to real sensors.<span class="refs"><a href="#unitaclab">UniTacLab</a><a href="#neuralvitac">NeuralViTac</a></span></li>
+  <li><strong>Models that act on it.</strong> World-action models that predict what a robot will see and feel, and reinforcement learning for generative policies.<span class="refs"><a href="#unitaclab">UniTacLab</a><a href="#playwam">PlayWAM</a><a href="#doobpo">DoobPO</a></span></li></ul></div>
 </section>
 
 <section id="news" class="block"><h2>News</h2><ul class="news">
@@ -59,7 +62,7 @@ footer{border-top:1px solid var(--line);margin-top:36px}footer .wrap{display:fle
  <li><time>Sep 2025</time><p>Passed the Ph.D.-level qualifying exam at Northwestern University.</p></li></ul></section>
 
 <section id="publications" class="block"><div class="h2row"><h2>Publications</h2><small>* Equal contribution</small></div>
- <nav class="index" aria-label="Publication topics"><a href="#g-infra">Infrastructure<span>1</span></a><a href="#g-first">Co-first-author work<span>2</span></a><a href="#g-policy">Policy learning and world models<span>3</span></a><a href="#g-data">Scalable manipulation data<span>2</span></a><a href="#g-dex">Dexterous and bimanual manipulation<span>2</span></a><a href="#g-mobile">Mobile, humanoid and human-centered robots<span>3</span></a><a href="#g-survey">Survey<span>1</span></a></nav>
+ <nav class="index" aria-label="Publication topics"><a href="#g-infra">Infrastructure<span>1</span></a><a href="#g-first">Selected work<span>3</span></a><a href="#g-policy">Policy learning and world models<span>3</span></a><a href="#g-data">Scalable manipulation data<span>2</span></a><a href="#g-dex">Dexterous and bimanual manipulation<span>2</span></a><a href="#g-mobile">Mobile, humanoid and human-centered robots<span>3</span></a><a href="#g-survey">Survey<span>1</span></a></nav>
  <section class="group" id="g-infra"><div class="group-head"><h3>Infrastructure</h3><p>The shared simulation and data engine behind the robotics projects below.</p></div><ol><li class="pub" id="magicsim">
  <div class="shots"><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/magicsim.jpg" data-src="assets/media/magicsim.mp4" aria-label="MagicSim clip"></video><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/magicsim2.jpg" data-src="assets/media/magicsim2.mp4" aria-label="MagicSim clip"></video></div>
  <div class="pub-text"><h4><a href="https://magicsim-demo.netlify.app/" target="_blank" rel="noopener">MagicSim: A Unified Infrastructure for Executable Embodied Interaction</a></h4>
@@ -67,13 +70,20 @@ footer{border-top:1px solid var(--line);margin-top:36px}footer .wrap{display:fle
   <p class="venue">Technical report, arXiv:2606.17511</p>
   <p class="what">One runtime for physics, reusable skills, motion planning and automatic demonstration generation.</p>
   <p class="btns"><a href="https://magicsim-demo.netlify.app/" target="_blank" rel="noopener">Website</a><a href="https://arxiv.org/abs/2606.17511" target="_blank" rel="noopener">Paper</a><a href="https://arxiv.org/pdf/2606.17511" target="_blank" rel="noopener">PDF</a></p></div>
-</li></ol></section><section class="group" id="g-first"><div class="group-head"><h3>Co-first-author work</h3><p>Touch over the whole body of the robot, and long routines in the laboratory.</p></div><ol><li class="pub" id="unitaclab">
+</li></ol></section><section class="group" id="g-first"><div class="group-head"><h3>Selected work</h3><p>Touch, from simulated sensors to real ones, and long routines in the laboratory.</p></div><ol><li class="pub" id="unitaclab">
  <div class="shots"><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/unitaclab.jpg" data-src="assets/media/unitaclab.mp4" aria-label="UniTacLab clip"></video><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/unitaclab2.jpg" data-src="assets/media/unitaclab2.mp4" aria-label="UniTacLab clip"></video></div>
  <div class="pub-text"><h4>UniTacLab: A Unified Benchmark and World-Action Model for Contact-Rich Manipulation</h4>
   <p class="authors">Haoran Lu*, <strong>Yu Xiao*</strong>, Mutian Shen, Zihan Ye, Guo Ye, Xinying Cai, Yiqi Lyu, Masayoshi Tomizuka, Ruihai Wu, Zhaoran Wang, Han Liu, Wei Zhan</p>
   <p class="venue">Preprint, 2026</p>
   <p class="what">Whole-body tactile simulation across sensor types for over 100 rigid and deformable tasks, with a world-action model that predicts touch as well as video.</p>
   </div>
+</li><li class="pub" id="neuralvitac">
+ <div class="shots"><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/neuralvitac.jpg" data-src="assets/media/neuralvitac.mp4" aria-label="NeuralViTac clip"></video><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/neuralvitac2.jpg" data-src="assets/media/neuralvitac2.mp4" aria-label="NeuralViTac clip"></video></div>
+ <div class="pub-text"><h4><a href="https://magicsim-demo.netlify.app/sites/neuralvitac/" target="_blank" rel="noopener">NeuralViTac: Scalable Visuotactile Simulation through Calibrated Physics Distillation</a></h4>
+  <p class="authors">Haoran Lu*, Songling Liu*, <strong>Yu Xiao*</strong>, Mutian Shen, Boyu Zheng, Yiyun Deng, Masayoshi Tomizuka, Ruihai Wu, Wei Zhan</p>
+  <p class="venue">Preprint, 2026</p>
+  <p class="what">Distills calibrated contact physics into fast tactile simulation, and reads force and deformation from real tactile images without real force labels.</p>
+  <p class="btns"><a href="https://magicsim-demo.netlify.app/sites/neuralvitac/" target="_blank" rel="noopener">Website</a></p></div>
 </li><li class="pub" id="autobiolab">
  <div class="shots"><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/autobiolab.jpg" data-src="assets/media/autobiolab.mp4" aria-label="AutoBioLab clip"></video><video muted loop playsinline preload="none" width="640" height="360" poster="assets/media/autobiolab2.jpg" data-src="assets/media/autobiolab2.mp4" aria-label="AutoBioLab clip"></video></div>
  <div class="pub-text"><h4>AutoBioLab: Toward Adaptive, Reliable, and Efficient Autonomy in Industrial Laboratories</h4>
