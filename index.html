@@ -16,7 +16,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-syste
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.bar .wrap{display:flex;align-items:center;gap:24px;height:58px}.brand{font-weight:650;color:var(--text);margin-right:auto}
 .bar nav{display:flex;gap:24px;font-size:14.5px}.bar nav a{color:var(--muted)}.bar nav a:hover{color:var(--text)}#theme{width:34px;height:34px;border:0;background:none;color:var(--muted);cursor:pointer;padding:8px}#theme svg{display:block;width:18px}
 .block{padding:44px 0 8px}h2{font-size:24px;line-height:1.25;font-weight:640;letter-spacing:-.01em;margin:0 0 18px}h3,h4,p,ul,ol{margin:0}
-.hero p+p{margin-top:12px}.hero.has-photo{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:start}.portrait{width:150px;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.hero p+p{margin-top:12px}.hero.has-photo{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:start}.portrait{display:block;width:150px;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--thumb);border-radius:5px;border:1px solid var(--line)}
 .contact{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:15px}.contact a::after{content:" ↗";font-size:.8em}
 .vision{margin-top:26px;padding:2px 0 2px 20px;border-left:3px solid var(--accent)}.vision h3{font-size:17px;color:var(--accent);margin-bottom:6px}.vision ul{margin-top:10px;padding-left:20px}.vision li+li{margin-top:8px}mark{background:var(--mark);color:inherit;padding:1px 4px;border-radius:2px;font-weight:600}
 .news{list-style:none;padding:0}.news li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:5px 0}.news time{color:var(--muted);font-size:14.5px;padding-top:1px}
@@ -43,7 +43,7 @@ footer{border-top:1px solid var(--line);margin-top:36px}footer .wrap{display:fle
 <main id="main" class="wrap">
 
 <section id="about" class="block"><h2>About</h2>
- <div class="hero"><div>
+ <div class="hero has-photo"><img class="portrait" src="assets/portrait.jpg" alt="Portrait of Yu Xiao"><div>
  <p>I am a robot learning researcher. I received my M.S. in Statistics and Data Science from <a href="https://www.northwestern.edu/" target="_blank" rel="noopener">Northwestern University</a>, advised by Prof. <a href="https://magics.cs.northwestern.edu/" target="_blank" rel="noopener">Han Liu</a>, and from June to November 2026 I was a research visitor with the <a href="https://msc.berkeley.edu/" target="_blank" rel="noopener">MSC Lab</a> at <strong>UC Berkeley</strong>, working with Prof. <a href="https://msc.berkeley.edu/people/tomizuka.html" target="_blank" rel="noopener">Masayoshi Tomizuka</a>, Dr. <a href="https://zhanwei.site/" target="_blank" rel="noopener">Wei Zhan</a>, and Dr. <a href="https://warshallrho.github.io/" target="_blank" rel="noopener">Ruihai Wu</a>.</p>
  <p><u>I am seeking Fall 2027 Ph.D. opportunities</u> in robotics. I welcome conversations about research and collaborations.</p></div></div>
  <p class="contact"><a href="mailto:yuxiao2026@u.northwestern.edu">yuxiao2026@u.northwestern.edu</a><a href="https://scholar.google.com/citations?user=nyK2aymIOWgC&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></p>
